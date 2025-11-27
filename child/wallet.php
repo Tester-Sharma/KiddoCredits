@@ -138,7 +138,7 @@ function fmt_date($d) {
             <div class="reward-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;">
                 <?php foreach ($earned as $e): ?>
                     <div class="card reward-card" style="padding:18px;">
-                        <div style="display:flex;gap:12px;align-items:flex-start;">
+                        <div style="display:flex;gap:12px;align-items:center;">
                             <div style="font-size:36px;background:#fff;padding:10px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.06);">
                                 🎉
                             </div>
