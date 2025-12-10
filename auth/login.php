@@ -31,6 +31,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 if (password_verify($password, $hashed_pass)) {
 
+                    // Regenerate session ID to prevent session fixation
+                    session_regenerate_id(true);
+
                     $_SESSION["parent_id"] = $parent_id;
                     $_SESSION["parent_name"] = $parent_name;
                     $_SESSION["role"] = "parent";
@@ -67,6 +70,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $stmt->fetch();
 
                 if (password_verify($password, $hashed_pass)) {
+
+                    // Regenerate session ID to prevent session fixation
+                    session_regenerate_id(true);
 
                     $_SESSION["child_id"] = $child_id;
                     $_SESSION["child_name"] = $child_name;

@@ -1,6 +1,11 @@
 <?php
 // child/dashboard.php
 
+// Prevent browser caching of this page to ensure fresh data on each login
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Pragma: no-cache");
+header("Expires: 0");
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -15,6 +20,14 @@ include "../includes/header_child.php";
 
 $child_id = $_SESSION['child_id'];
 $child_name = $_SESSION['child_name'];
+
+// ---------- FETCH PARENT_ID FOR THIS CHILD ----------
+$stmt = $conn->prepare("SELECT parent_id FROM Child WHERE child_id = ?");
+$stmt->bind_param("i", $child_id);
+$stmt->execute();
+$stmt->bind_result($parent_id);
+$stmt->fetch();
+$stmt->close();
 
 // ---------- FETCH CHILD POINTS ----------
 $stmt = $conn->prepare("SELECT child_points FROM Child WHERE child_id = ?");
@@ -41,8 +54,9 @@ $stmt->fetch();
 $stmt->close();
 
 // ---------- REWARD COUNT ----------
-$stmt = $conn->prepare("SELECT COUNT(*) FROM Reward WHERE reward_status='active' AND (child_id IS NULL OR child_id=?)");
-$stmt->bind_param("i", $child_id);
+// Only count rewards created by this child's parent, assigned to this child or globally (child_id IS NULL)
+$stmt = $conn->prepare("SELECT COUNT(*) FROM Reward WHERE parent_id = ? AND reward_status='active' AND (child_id IS NULL OR child_id=?)");
+$stmt->bind_param("ii", $parent_id, $child_id);
 $stmt->execute();
 $stmt->bind_result($reward_count);
 $stmt->fetch();
