@@ -2,6 +2,11 @@
 // parent/dashboard.php
 // Backend-enabled dashboard page for Parent
 
+// Prevent browser caching of this page to ensure fresh data on each login
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Pragma: no-cache");
+header("Expires: 0");
+
 // include DB connection and auth session first
 include_once("../includes/db_connection.php");
 include_once("../includes/auth_session.php");
@@ -153,7 +158,7 @@ if ($stmt = $conn->prepare($sql)) {
         <h3 style="color:#2F4B8A; margin-bottom:15px;">Children Overview</h3>
 
         <?php if (count($children) === 0): ?>
-            <p style="color:#555;">No children added yet. Use <a href="add_child.php">Add Child</a> to create one.</p>
+            <p style="color:#555;">No children added yet. Use <a href="children.php">Add Child</a> to create one.</p>
         <?php else: ?>
             <div style="display:flex;flex-direction:column;gap:12px;">
                 <?php foreach ($children as $c): ?>

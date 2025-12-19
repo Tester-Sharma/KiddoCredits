@@ -86,7 +86,7 @@ CREATE TABLE Redeemed (
     child_id INT NOT NULL,
     parent_id INT NOT NULL,
     reward_id INT NOT NULL,
-    cost INT NOT NULL,                 -- cost at the time of redemption
+    cost INT NOT NULL,                
     redeemed_date DATETIME DEFAULT CURRENT_TIMESTAMP,
 
     FOREIGN KEY (child_id) REFERENCES Child(child_id) ON DELETE CASCADE,
